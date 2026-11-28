@@ -1,0 +1,10 @@
+{
+  "geometry_sha256": "a0113a0af8c101c797fea048d2fd13d198d52889dd524504fd7e199968aab02a",
+  "solvers_sha256": "ff699d0478f454073af4374950d32d9b30894ed0a8ba2a17173cd4fa764c0293",
+  "frozen_store_original_sha256": "104c2d4dbb42882c44e7b7754587931d48ac6a44ba375daf070752b729a557e9",
+  "frozen_store_changes": [
+    "Only inspect provided fold 0 assets instead of requiring unused folds",
+    "Freeze-gate error message names sensitivity study"
+  ],
+  "solver_origin": "MechanismDecision_SolverFix_v1_1.zip"
+}

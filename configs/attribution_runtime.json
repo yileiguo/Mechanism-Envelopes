@@ -1,0 +1,82 @@
+{
+  "source_code": "6a69453b4956c5a11bae3054616a27a7bcab90ed7e6ee8f277537934e2765c2b",
+  "attribution_code": "6771a281771348a1e0e82c1f190b1212e8f4f253d63de36e91551de6b47b087b",
+  "versions": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-105-generic-x86_64-with-glibc2.35",
+    "numpy": "2.3.2",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "matplotlib": "3.10.5",
+    "POT": "0.9.7.post1"
+  },
+  "contract": {
+    "experiment_id": "mechanism_attribution_limit_v1",
+    "purpose": "Separate finite mechanism-envelope contribution from reference-informed decision constraints",
+    "new_method": "REFERENCE_LIMIT",
+    "constraint": "w^T K w <= b^T w",
+    "finite_realizer_claimed": false,
+    "datasets": [
+      "mpi3d",
+      "smallnorb"
+    ],
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      92000,
+      92001,
+      92002,
+      92003,
+      92004,
+      92005,
+      92006,
+      92007,
+      92008,
+      92009
+    ],
+    "task_blocks": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "source_calibration_budgets_for_comparison": [
+      4,
+      8
+    ],
+    "new_head_count": 240,
+    "primary_condition": {
+      "fold": 0,
+      "task_blocks": 64
+    },
+    "fit_information": [
+      "frozen R: K,b,mean_x,mean_y,PCA",
+      "same frozen D block IDs and labels"
+    ],
+    "not_used_in_fit": [
+      "C features",
+      "Bhat",
+      "M",
+      "V features or scores",
+      "T features or scores"
+    ],
+    "hyperparameter_search": false,
+    "test_gate": "All 240 head weights frozen before any new T feature evaluation",
+    "comparison_difference": "finite_MECH_risk - REFERENCE_LIMIT_risk; negative favors finite mechanism envelope",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 337119,
+    "bootstrap_units": [
+      "sampling seed",
+      "test object"
+    ],
+    "calibration_budgets_not_independent_replicates": true,
+    "analysis_status": "Post-hoc attribution diagnostic motivated by original geometry results; no retuning",
+    "source_outputs_read_only": true
+  }
+}

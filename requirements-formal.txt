@@ -1,0 +1,7 @@
+numpy==2.3.2
+scipy==1.18.1
+cvxpy==1.9.3
+clarabel==0.11.1
+matplotlib==3.10.5
+POT==0.9.7.post1
+Pillow>=10

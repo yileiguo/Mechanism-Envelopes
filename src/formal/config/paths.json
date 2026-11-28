@@ -1,0 +1,7 @@
+{
+  "smallnorb_raw": "../../data/smallnorb",
+  "resnet18_weights": "../../data/weights/resnet18-f37072fd.pth",
+  "mpi3d_root": "../../data/mpi3d",
+  "cache": "../../generated/cache",
+  "runs": "../../generated/runs"
+}

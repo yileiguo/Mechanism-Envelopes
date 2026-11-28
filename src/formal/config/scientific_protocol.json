@@ -1,0 +1,578 @@
+{
+  "protocol_id": "mechanism_decision_full_4090_formal_v1",
+  "status": "IMPLEMENTED_PROTOCOL_FORMAL_RUN_NOT_EXECUTED_HERE",
+  "date": "2026-11-08",
+  "target": "ICML 2027; subsequent substantive extension for JMLR",
+  "objective": "Independent statistical value of mechanism-informed attainable-decision constraints under matched task data.",
+  "roles": [
+    "R_reference",
+    "C_calibration",
+    "D_task_fit",
+    "V_selection",
+    "T_test"
+  ],
+  "core_methods": [
+    "REF_ERM",
+    "TASK_ERM_FIXED",
+    "TASK_GROUP_FIXED",
+    "TASK_GROUP_L2_FIXED",
+    "MECH_ENV",
+    "ISO_KTRACE_ENV",
+    "ROT_ENV_0",
+    "ROT_ENV_1",
+    "ROT_ENV_2",
+    "ROT_ENV_3",
+    "ROT_ENV_4"
+  ],
+  "common": {
+    "dimension": 64,
+    "epsilon": 1.0,
+    "gamma": 9.0,
+    "radius_delta_parameter": 0.05,
+    "radius_is_empirical_for_images": true,
+    "rotation_replicates": 5,
+    "task_blocks": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "draw_seeds": [
+      92000,
+      92001,
+      92002,
+      92003,
+      92004,
+      92005,
+      92006,
+      92007,
+      92008,
+      92009
+    ],
+    "fold_seeds": [
+      20261104,
+      20261108,
+      20261109
+    ],
+    "ridge_positive_grid": {
+      "base": 10,
+      "log10_start": -6,
+      "log10_stop": 2,
+      "count": 13
+    },
+    "include_zero_ridge": true,
+    "primary_fold": 0,
+    "primary_task_blocks": 64,
+    "primary_methods": [
+      "MECH_ENV",
+      "TASK_GROUP_FIXED",
+      "TASK_GROUP_L2_FIXED",
+      "ISO_KTRACE_ENV",
+      "ROT_ENV_MEAN"
+    ],
+    "selection_loss": "max_environment_object_equal_weight_MSE",
+    "intercept_fixed": "beta_R(w) = mean_y_R - mean_x_R @ w",
+    "reference_moments_source": "R nominal only",
+    "task_env_indices": "same paired block IDs for every environment",
+    "selection_budget_blocks": 128,
+    "paired_bootstrap_replicates": 2000,
+    "bootstrap_seed": 337119,
+    "family_balancing": "deterministic nested object-balanced D/V order; record label/elevation frequencies; C uses a separate random permutation",
+    "hyperparameter_tie_break": "lowest selection loss, then stronger regularization, then stable candidate ID",
+    "degenerate_primal_tie_break": "minimum slope Euclidean norm within certified primary-objective tolerance",
+    "sampling_detail": "C: independent nested random permutation; D/V: object-balanced nested order, MPI3D labels balanced within object, NORB angle frequencies recorded; all environments use identical block IDs and object weights"
+  },
+  "datasets": {
+    "mpi3d": {
+      "source": "MPI3D-real; no synthetic substitutes",
+      "roles_counts": [
+        18,
+        3,
+        3,
+        3,
+        9
+      ],
+      "family": "color-shape, both sizes and all environments grouped",
+      "reference_families": "original fixed 18 from seed 20261104",
+      "remaining_roles": "shuffle only other 18; fold0 uses original remaining order",
+      "raw_encoder": "existing frozen ImageNet ViT-B/16",
+      "raw_dim": 768,
+      "pca_fit": "original R nominal only; same projection across all three folds",
+      "environments": 9,
+      "contrast_directions": 8,
+      "calibration_blocks": [
+        4,
+        8
+      ],
+      "calibration_contrasts": [
+        32,
+        64
+      ],
+      "target": "size in {-1,+1}",
+      "primary_units": "MSE",
+      "core_cases": 240,
+      "selection_label_leakage_policy": "no fitting on V; selection only; per-fold T excluded from fitting and selection"
+    },
+    "smallnorb": {
+      "source": "official small NORB, six original gzip files",
+      "roles_counts": [
+        10,
+        5,
+        5,
+        5,
+        25
+      ],
+      "role_policy": "per category shuffle official five training instances; first2 R, third C, fourth D, fifth V; official test instances always T",
+      "official_train_instances": [
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "official_test_instances": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "object_id": "10*category + instance",
+      "pose_pair_key": [
+        "category",
+        "instance",
+        "elevation",
+        "azimuth"
+      ],
+      "camera": 0,
+      "raw_encoder": "frozen ImageNet ResNet18 IMAGENET1K_V1, no NORB fine-tuning",
+      "raw_dim": 512,
+      "images_per_official_split": 24300,
+      "raw_features_total_images": 48600,
+      "pca_fit": "R nominal only, independently per fold",
+      "environments": 6,
+      "contrast_directions": 5,
+      "calibration_blocks": [
+        4,
+        8
+      ],
+      "calibration_contrasts": [
+        20,
+        40
+      ],
+      "target": "y_standard = (elevation_degrees - 50)/20",
+      "report_degree_squared_multiplier": 400,
+      "target_angle_levels": 9,
+      "core_cases": 240
+    }
+  },
+  "experiment_registry": [
+    {
+      "id": "E00",
+      "name": "Import legacy numerical and envelope diagnostics",
+      "new_fits": 0,
+      "state": "planned import; historical local audit known",
+      "outputs": [
+        "legacy_audit.csv",
+        "envelope_activity.csv",
+        "isotropic_floor_fraction.csv"
+      ]
+    },
+    {
+      "id": "E01",
+      "name": "MPI3D matched task-data training and geometry ablations",
+      "cases": 240,
+      "methods": [
+        "REF_ERM",
+        "TASK_ERM_FIXED",
+        "TASK_GROUP_FIXED",
+        "TASK_GROUP_L2_FIXED",
+        "MECH_ENV",
+        "ISO_KTRACE_ENV",
+        "ROT_ENV_0",
+        "ROT_ENV_1",
+        "ROT_ENV_2",
+        "ROT_ENV_3",
+        "ROT_ENV_4"
+      ],
+      "required": true
+    },
+    {
+      "id": "E02",
+      "name": "SmallNORB numeric regression and geometry ablations",
+      "cases": 240,
+      "methods": [
+        "REF_ERM",
+        "TASK_ERM_FIXED",
+        "TASK_GROUP_FIXED",
+        "TASK_GROUP_L2_FIXED",
+        "MECH_ENV",
+        "ISO_KTRACE_ENV",
+        "ROT_ENV_0",
+        "ROT_ENV_1",
+        "ROT_ENV_2",
+        "ROT_ENV_3",
+        "ROT_ENV_4"
+      ],
+      "required": true
+    },
+    {
+      "id": "E03",
+      "name": "Role-split stability",
+      "additional_cases": 0,
+      "included_in": [
+        "E01",
+        "E02"
+      ],
+      "primary_split_intervals_separate_from_stability_folds": true
+    },
+    {
+      "id": "E04",
+      "name": "Convex solver and realizer checks",
+      "additional_cases": 0,
+      "included_in": [
+        "E01",
+        "E02",
+        "E05"
+      ],
+      "required": true
+    },
+    {
+      "id": "E05",
+      "name": "Finite-environment oracle and estimation decomposition",
+      "cases": 640,
+      "dimension": 40,
+      "latent_mechanism_dimension": 12,
+      "spectra": [
+        "rank2",
+        "fast"
+      ],
+      "fit_counts": [
+        16,
+        32
+      ],
+      "task_blocks": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "seeds": [
+        91000,
+        91001,
+        91002,
+        91003,
+        91004,
+        91005,
+        91006,
+        91007,
+        91008,
+        91009,
+        91010,
+        91011,
+        91012,
+        91013,
+        91014,
+        91015,
+        91016,
+        91017,
+        91018,
+        91019,
+        91020,
+        91021,
+        91022,
+        91023,
+        91024,
+        91025,
+        91026,
+        91027,
+        91028,
+        91029,
+        91030,
+        91031,
+        91032,
+        91033,
+        91034,
+        91035,
+        91036,
+        91037,
+        91038,
+        91039
+      ],
+      "reference": "known Sigma,c for every method",
+      "environments": "0 and +/- epsilon*e_j, j=1..12; E=25",
+      "calibration_estimate": "Bhat=B+0.8/sqrt(m)*Z_f, independent blocks",
+      "population_objective": "max over same finite 25 environments; global population QCQP oracle",
+      "methods": [
+        "REF_ERM",
+        "TASK_GROUP_FIXED",
+        "TASK_GROUP_L2_FIXED",
+        "MECH_ENV",
+        "ISO_KTRACE_ENV"
+      ],
+      "primary_metric": "population finite-environment MSE",
+      "do_not_substitute_continuous_ball_oracle": true,
+      "required": true,
+      "epsilon": 1.2,
+      "mechanism_noise_sigma": 0.8,
+      "selection_count": 128,
+      "reference_intercept": 0.0,
+      "generator": {
+        "a_nonzero_coordinates": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "noise_sd_coordinates_1_to_12": 0.35,
+        "noise_sd_other": 1.0,
+        "B_support_coordinates": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "rank2_singular_values": [
+          1.5,
+          0.8,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fast_singular_values": "1.5*0.5**arange(12)",
+        "antithetic_duplication": false
+      }
+    },
+    {
+      "id": "E06",
+      "name": "Official Loss-Aware DRO regression comparison",
+      "required": true,
+      "state": "pinned author source bundled; explicit W2/D-coverage/V-checkpoint adaptation implemented",
+      "source": "https://github.com/JonasOhn/trainable-ot-dro",
+      "formal_case_target": 40,
+      "dimension": 12,
+      "mechanism_dimension": 4,
+      "spectrum": "rank2",
+      "epsilon": 1.2,
+      "mechanism_noise_sigma": 0.8,
+      "reference_count": 160,
+      "calibration_orthogonal_OLS_count": 32,
+      "task_count": 64,
+      "selection_count": 128,
+      "seeds": [
+        93000,
+        93001,
+        93002,
+        93003,
+        93004,
+        93005,
+        93006,
+        93007,
+        93008,
+        93009,
+        93010,
+        93011,
+        93012,
+        93013,
+        93014,
+        93015,
+        93016,
+        93017,
+        93018,
+        93019,
+        93020,
+        93021,
+        93022,
+        93023,
+        93024,
+        93025,
+        93026,
+        93027,
+        93028,
+        93029,
+        93030,
+        93031,
+        93032,
+        93033,
+        93034,
+        93035,
+        93036,
+        93037,
+        93038,
+        93039
+      ],
+      "environments": "0 and +/-epsilon*e_j, j=1..4; E=9",
+      "data_role_contract": "R inner/reference, C paired calibration, D outer/task fitting, V independent selection, T or population evaluator after freezing",
+      "official_hyperparameters": "docs/LOSS_AWARE_ADAPTATION.md and vendor/lossaware/original_linreg_example.py",
+      "metadata_required": [
+        "commit",
+        "license",
+        "original_objective",
+        "adapter_difference",
+        "iteration_budget",
+        "selection_rule",
+        "native_convergence_metric"
+      ],
+      "no_silent_skip_or_relabeling": true,
+      "methods": [
+        "MECH_ENV",
+        "ISO_KTRACE_ENV",
+        "TASK_GROUP_FIXED",
+        "TASK_GROUP_L2_FIXED",
+        "LOSS_AWARE_DRO_OFFICIAL_ADAPTED"
+      ],
+      "generator": {
+        "Y": "standard normal",
+        "a_nonzero_coordinates": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "feature_noise_sd_default": 1.0,
+        "feature_noise_sd_coordinates_1_to_4": 0.35,
+        "B_support_coordinates": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "B_singular_values": [
+          1.5,
+          0.8,
+          0,
+          0
+        ],
+        "B_right_factor": "independent orthogonal matrix from fixed RNG stream"
+      },
+      "evaluation_intercept": "population loss includes the deployed reference or freely learned intercept for every method"
+    }
+  ],
+  "primary_external_comparators": {
+    "scope": "E01/E02 fold0,n_D=64,all10draws,bothcalibrationbudgets; 40 total cases",
+    "methods": [
+      "TASK_GROUP_L2_FREE",
+      "TASK_W2_FREE",
+      "TASK_ANCHOR_FREE",
+      "PAIRED_AUGMENT_FREE"
+    ],
+    "training_data": "D for first three; D plus labeled paired C for augmentation",
+    "selection_data": "V",
+    "intercept": "free, unpenalized",
+    "shared_candidate_grids": {
+      "group_l2": {
+        "positive_log10": [
+          -6,
+          2,
+          13
+        ],
+        "include_zero": true
+      },
+      "w2": {
+        "positive_rho_log10": [
+          -5,
+          1,
+          13
+        ],
+        "include_zero": true
+      },
+      "anchor": {
+        "gamma": "1 + extra",
+        "extra_positive_log10": [
+          -3,
+          4,
+          13
+        ],
+        "include_zero": true
+      },
+      "augmentation": {
+        "C_weight": [
+          0,
+          0.1,
+          1,
+          10
+        ],
+        "ridge_positive_log10": [
+          -6,
+          2,
+          13
+        ],
+        "include_zero": true
+      }
+    },
+    "source_adaptation_must_be_labeled": true,
+    "w2_native_objective": "sqrt(weighted pooled MSE on D) + rho*norm(w); free unpenalized intercept",
+    "anchor_native_objective": "weighted residual norm squared + (gamma_a-1)*weighted centered-anchor projected residual norm squared"
+  },
+  "solver_acceptance": {
+    "relative_gap": 1e-06,
+    "feasibility": 1e-06,
+    "relative_realizer_error": 1e-06,
+    "stationarity": 1e-05,
+    "signed_gap_must_be_recorded": true,
+    "negative_gap_beyond_tolerance_is_failure": true,
+    "test_loss_agreement": 1e-08,
+    "ensemble_rotation_not_allowed": true,
+    "lossaware_exempt_from_global_gap_requirement": true
+  },
+  "core_selected_output_rows": 5280,
+  "real_core_cases": 480,
+  "new_finite_env_synthetic_cases": 640,
+  "modern_comparison_target_cases": 40,
+  "study_complete_rule": "All required planned cases and stages present, valid, hashed, and reported; failures or blocked adapters are explicitly incomplete, not successes.",
+  "scientific_success_not_a_software_gate": true,
+  "theory_scope": {
+    "existing": "retain exact attainable set, explicit rank-at-most-one realization, global optimization, Gaussian guarantees",
+    "one_new_extension": "conditional finite-environment oracle inequality with ellipsoid complexity",
+    "population_corollary": "known reference and additive bounded shared shifts imply a finite-environment optimum induced by some G*=B(sum p_e eta_e eta_e^T)B^T/epsilon^2 <= BB^T",
+    "real_data_independence": "object/cluster units; pose count is not independent object count",
+    "not_claimed": "unseen-environment coverage or globally optimal general bilevel learning"
+  },
+  "excluded": [
+    "unseen environment extrapolation",
+    "CIFAR-10-C",
+    "Waterbirds",
+    "end-to-end large-model training",
+    "multi-output JMLR extension"
+  ],
+  "finite_env_synthetic_selected_rows": 3200,
+  "primary_external_selected_rows": 160,
+  "modern_target_selected_rows": 200,
+  "sampling_rule": "D/V object-balanced nested ordering; same D/V across calibration budgets; C independent random nested ordering; all realized IDs/weights persisted",
+  "baseline_information_contract": "No fitting function receives true B, population risks, test labels, or oracle callbacks. E05 known Sigma,c are explicitly supplied equally to all methods.",
+  "image_envelope": {
+    "Bhat": "mean of paired feature contrasts over n_C blocks",
+    "entry_variance_proxy": "sum||D_i,e-Bhat_e||^2 / (d*k*n_C*(n_C-1))",
+    "xi": "sqrt(entry_variance_proxy)*(sqrt(d)+sqrt(k)+sqrt(2*log(2/delta)))",
+    "M": "gamma*Bhat@Bhat.T + gamma/(gamma-1)*xi**2*I",
+    "empirical_image_radius": true,
+    "M_floor_only_on_cholesky_failure": {
+      "negative_roundoff_tolerance": 1e-10,
+      "positive_floor": 1e-12,
+      "relative_to": "max(1, spectral_norm(M))"
+    },
+    "K_no_implicit_ridge": true
+  },
+  "execution_policy": "paths.json supplies current AutoDL locations; resources.py detects CUDA/cgroup; GPU frozen inference, CPU convex heads; no automatic scientific budget changes"
+}

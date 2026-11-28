@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.11.4
+matplotlib==3.8.0
+cvxpy==1.6.5
+clarabel==0.11.1
+POT==0.9.7
+pytest==7.4.0

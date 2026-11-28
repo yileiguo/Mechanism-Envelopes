@@ -1,0 +1,24 @@
+{
+  "spec": {
+    "plan_fingerprint": "8cf5187b8b468c3d920f9325805670004b3ebebc4e4f772b9581416a41c1ad7d",
+    "metadata_sha256": {
+      "train": "0470e3c33f60433b2422f66a54b6acc66f552b8aee404b86a0f547c8aab91ae9",
+      "calibration": "8d1a81f2c334d50589226c2795be05e1ea023f67e8fac0fd869edf2aaca13ad0",
+      "validation": "8b35a798bedbcff56e1f30422c0861cf1e93755952f3d5c1d284b45880213016",
+      "test": "27601b8e97240eb2e6f53bbab7269718d7eb1c9e07fa9bcb2cb2405ac4ed9874"
+    },
+    "backbone": "vit_b16",
+    "weights_sha256": "c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9",
+    "dimension": 768,
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "transforms": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "source_bytes": 12740198762
+  },
+  "files": {
+    "train": "ff5336aebc2e9b454ea0b81392d4a3da9ff5e676bcd3369e50b83ee40bac1b49",
+    "calibration": "1b342a8107f6da2b1941ac5f3bcfbb09d5a5a843a5c786cc4d85780e172f47b0",
+    "validation": "2c6839a4be95c82ee035a555ee22bc99e3c4cdea2b33bd00e30b806622c8dd3a",
+    "test": "798dcd9086af03e5e23932f812cef264774f9d35805ee1bd80668a64850e9fcc"
+  }
+}

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software by title and version. The associated manuscript is Learning Robust Decisions from Mechanism Envelopes."
+title: "Mechanism Envelopes"
+type: software
+version: 1.0.0
+authors:
+  - name: "Mechanism Envelopes project"
+    website: "https://github.com/yileiguo"

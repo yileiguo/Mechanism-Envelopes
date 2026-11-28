@@ -1,0 +1,56 @@
+{
+  "dataset_page": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/",
+  "checksum_source": "https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/datasets/smallnorb/checksums.tsv",
+  "dataset_files": [
+    {
+      "name": "smallnorb-5x01235x9x18x6x2x96x96-testing-cat.mat.gz",
+      "size_bytes": 347,
+      "sha256": "ecaf6d5bb8c3bc5eab9cf0258f6d2198dd474e016e374836fc097f2e5ff509ff",
+      "url": "https://cs.nyu.edu/~ylclab/data/norb-v1.0-small/smallnorb-5x01235x9x18x6x2x96x96-testing-cat.mat.gz",
+      "fallback_url": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/smallnorb-5x01235x9x18x6x2x96x96-testing-cat.mat.gz"
+    },
+    {
+      "name": "smallnorb-5x01235x9x18x6x2x96x96-testing-dat.mat.gz",
+      "size_bytes": 130799817,
+      "sha256": "cf7104eed3e51174d2f65b66d1e5878b9da233b886f161b0d88f4510ba2c7474",
+      "url": "https://cs.nyu.edu/~ylclab/data/norb-v1.0-small/smallnorb-5x01235x9x18x6x2x96x96-testing-dat.mat.gz",
+      "fallback_url": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/smallnorb-5x01235x9x18x6x2x96x96-testing-dat.mat.gz"
+    },
+    {
+      "name": "smallnorb-5x01235x9x18x6x2x96x96-testing-info.mat.gz",
+      "size_bytes": 10428,
+      "sha256": "16adf314226327ee006d1a44db8cfef52773c06c829951d5653a9f6f310248a2",
+      "url": "https://cs.nyu.edu/~ylclab/data/norb-v1.0-small/smallnorb-5x01235x9x18x6x2x96x96-testing-info.mat.gz",
+      "fallback_url": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/smallnorb-5x01235x9x18x6x2x96x96-testing-info.mat.gz"
+    },
+    {
+      "name": "smallnorb-5x46789x9x18x6x2x96x96-training-cat.mat.gz",
+      "size_bytes": 348,
+      "sha256": "2784e542c1922060691090952b6cd6278879a216c90f81476f0f00256d42cdaa",
+      "url": "https://cs.nyu.edu/~ylclab/data/norb-v1.0-small/smallnorb-5x46789x9x18x6x2x96x96-training-cat.mat.gz",
+      "fallback_url": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/smallnorb-5x46789x9x18x6x2x96x96-training-cat.mat.gz"
+    },
+    {
+      "name": "smallnorb-5x46789x9x18x6x2x96x96-training-dat.mat.gz",
+      "size_bytes": 131896188,
+      "sha256": "5ffd6272a07d32695ee1082a26a41a93a37aab8c28da047f8c34ed348d214873",
+      "url": "https://cs.nyu.edu/~ylclab/data/norb-v1.0-small/smallnorb-5x46789x9x18x6x2x96x96-training-dat.mat.gz",
+      "fallback_url": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/smallnorb-5x46789x9x18x6x2x96x96-training-dat.mat.gz"
+    },
+    {
+      "name": "smallnorb-5x46789x9x18x6x2x96x96-training-info.mat.gz",
+      "size_bytes": 71052,
+      "sha256": "de7eb932ebe7a4ee16217fead60660d0eb3d23632c2f4d1c51f88c501c17bf32",
+      "url": "https://cs.nyu.edu/~ylclab/data/norb-v1.0-small/smallnorb-5x46789x9x18x6x2x96x96-training-info.mat.gz",
+      "fallback_url": "https://cs.nyu.edu/~yann/data/norb-v1.0-small/smallnorb-5x46789x9x18x6x2x96x96-training-info.mat.gz"
+    }
+  ],
+  "weights": {
+    "name": "resnet18-f37072fd.pth",
+    "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "sha256_prefix": "f37072fd",
+    "size_bytes": 46830571,
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "total_dataset_bytes": 262778180
+}

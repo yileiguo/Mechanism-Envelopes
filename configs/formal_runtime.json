@@ -1,0 +1,19 @@
+{
+  "protocol": "ba003d678ff3afb57f888a2b112e6b6e1a7bed9714e56123f78dd04a1af62a14",
+  "code": "6a69453b4956c5a11bae3054616a27a7bcab90ed7e6ee8f277537934e2765c2b",
+  "versions": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-105-generic-x86_64-with-glibc2.35",
+    "numpy": "2.3.2",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "matplotlib": "3.10.5",
+    "POT": "0.9.7.post1"
+  },
+  "profile": "formal",
+  "paper_results": true,
+  "modern_iterations": 1000000
+}

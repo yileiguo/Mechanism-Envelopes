@@ -1,0 +1,68 @@
+{
+  "formal_and_attribution": {
+    "formal": {
+      "mdlab/__init__.py": "a7b2cbcd50343747a1ac689e4dd15dd9fae0e74124b9a416f102fc699435af60",
+      "mdlab/data.py": "ab677a4202deb83a26c42fb345a771398e7da2f19bfac8aa0a20f3f10d8db2af",
+      "mdlab/doctor.py": "37b22ca07035bc95b2dc280df3c4b6dbb0d3747f44b7a6caa6b3d66b2e7596a2",
+      "mdlab/geometry.py": "a0113a0af8c101c797fea048d2fd13d198d52889dd524504fd7e199968aab02a",
+      "mdlab/io.py": "261fb2dfb4d643bec5c58dcf964cf7a85706901c953f6ffd09311e66c9a00b30",
+      "mdlab/legacy.py": "c0d4f4a4def6880f5a4c0d3766850a93bc9ddfc7bdaa3ac9be6360d943b626e3",
+      "mdlab/lossaware.py": "ef51982be091e66977cfb03625ff418f1a2597b519b61f85d70895fcdd0c3929",
+      "mdlab/methods.py": "57371cfad15e2f4b8be8158ba399831c3c872573deb0b3961e92370e172c375c",
+      "mdlab/norb.py": "fa8110eda4c0ee1b47e4842e2bcdb8cbbe57d3391fd87c3d736ec85e443fd6da",
+      "mdlab/ot_gradient.py": "fc8c91efa62f6672e9e36c4239d53db1bee56f8a493a6eb676f6ee38a5437a1c",
+      "mdlab/report.py": "efa5f4b31953e246d17a5d8509c4a23052e0070a7ec1a822abd1511a6d0ca7d7",
+      "mdlab/resources.py": "e3bd2735f0f1a2f21bdcb74f647c1d37b236f03d37731416ea5ae41a5c9942fb",
+      "mdlab/runner.py": "200493d3616935ae65a9ebe524669ed26d18e7a7664194b3ed77bf2e94831d79",
+      "mdlab/sampling.py": "7773a9ffda20ff9e85607c50cf3b034d895d139f12604b4f95424652a8e6e260",
+      "mdlab/solvers.py": "ff699d0478f454073af4374950d32d9b30894ed0a8ba2a17173cd4fa764c0293",
+      "mdlab/synthetic.py": "aa9313e85c216458389f6d6d8fea183e3d455ccdcc5e34ac7b6a8afbd081ecb9",
+      "run.py": "51050305352b203ea7d700a05a5601319e639060ef3def7790d42c994009ddce",
+      "tests/test_scientific_contract.py": "e8dd1efc5f74bb76d11006106d2bd8ddf0f45b98dbe0c08fa7bb9515d02f8e99",
+      "vendor/lossaware/original_linreg_example.py": "2f1a6c6c1115dff838c384d1393556691643aef5f16dd79b120fed99d2a4a1d7",
+      "vendor/lossaware/src/trainable_ot_dro/__init__.py": "5b9fd47be0964d0569dfbe959c3ea9dbec25add7d1b916ae98d63827588942e8",
+      "vendor/lossaware/src/trainable_ot_dro/bilevel_optimization.py": "395da34e8ee98413a0c6759cbb358772597920c223c3c26a52ebfa65381d2359",
+      "vendor/lossaware/src/trainable_ot_dro/cli.py": "bc6f17cb462964ef32c4f6f1c976ff315f97cb41ea417c400130a0921fad5b3a",
+      "vendor/lossaware/src/trainable_ot_dro/cones.py": "08356d831cac91cb34927f40844d0b42070e100f66201859ed61a7ee136526c8",
+      "vendor/lossaware/src/trainable_ot_dro/conic_problem.py": "d5cff864e876c34a3a176f1fafdefba1d7c0ecca0a3b314b5778d47f12dc89d1",
+      "vendor/lossaware/src/trainable_ot_dro/reformulations.py": "9bca70b065fb1bc2fc4a515ec3fffd51758fd4fb77bc7e9e228cf0663ef65e70",
+      "vendor/lossaware/src/trainable_ot_dro/utils/__init__.py": "395e9d7684c4edd4a053c3209949f3c8c00374483a62fd2fe30dc74030589a03",
+      "vendor/lossaware/src/trainable_ot_dro/utils/ellipses.py": "c555dbb2e102fc66bb94fe51c6f571e4a2242e34206944e3c8187e5c0aed321b",
+      "vendor/lossaware/src/trainable_ot_dro/utils/gelbrich_distance.py": "e978a636b5b8378eef308e3d6097f4f12c7ab2340073f171548d9128fbfc86f5",
+      "vendor/lossaware/src/trainable_ot_dro/utils/generating_distributions.py": "d789277be91761d25dcb0d8b4e9b130a53be7c0f7f896b1c2c5ba364e2a7f9c4",
+      "vendor/lossaware/src/trainable_ot_dro/utils/numerical_utilities.py": "2443f52aed0a2a38608d5e6e44b0fb69a1e4cbcc326072165a79bc893cf4a049",
+      "vendor/lossaware/src/trainable_ot_dro/utils/risk_measures.py": "9cceb3e820c40b6fde47b314df5a112fa7696ce0e2168b7dd42c68f993541ef3",
+      "vendor/lossaware/src/trainable_ot_dro/utils/sampling_from_distributions.py": "3a443b091031aa30325e126329ddba2876c4455ff79ae222b9a3dbd492401f06",
+      "vendor/lossaware/src/trainable_ot_dro/utils/wasserstein_distance.py": "b7283b079fe792b091cc35ad204d4680312f6bd06d219ed4acd3f93520aba749"
+    },
+    "attribution": {
+      "common.py": "6ab61ac5da3a88628c03e542396890b019167fa64536aedfaf3f13c9b50f43a8",
+      "data_adapter.py": "104c2d4dbb42882c44e7b7754587931d48ac6a44ba375daf070752b729a557e9",
+      "experiment.py": "c95d89e34626a7e7e679cf77e0ddb0d5a94bd290c93482d8c2d534b04aa8351b",
+      "limit_solver.py": "dba8d5b4a0237adeb4e8d516c21a491b794d80e2c18e95f102a4857b1af2ce31",
+      "reporting.py": "2de0efb7bff08cf25ad16f4528ec2666ac474fb04b3229caf891ab7a03da39d1",
+      "run.py": "a82c92073ef642d389cd970368700ef2c8448f1e084f34a3a7ec5b0f430e90fa",
+      "tests/full_fixture.py": "1a9f07ef378266e2495a5459b91af103030cafafb49de95ee0d4d2636c35d52f",
+      "tests/test_attribution.py": "d74be348344dbfdcdd69caa557169c028d786426b27a22281d6447441b88c409",
+      "contract.json": "da5b4bd80a7ecde6cc332f0fb81494249ec986c905dd8554715e89c3721ff472"
+    }
+  },
+  "archived_sensitivity": {
+    "run.py": "4689f4119b9cb5456d27e53ada42556641946114bc926f187ccefa1d20757407",
+    "tests/test_study.py": "2f51747f39829dff941ea4d080de902c1c1e77efee3590a552dffa48ea8c8097",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/frozen_store.py": "7ff515c22f8e4c4742008e631332caf5f624f7a1bf09eed06221e65c049ddbb1",
+    "vendor/numeric/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/numeric/geometry.py": "a0113a0af8c101c797fea048d2fd13d198d52889dd524504fd7e199968aab02a",
+    "vendor/numeric/solvers.py": "ff699d0478f454073af4374950d32d9b30894ed0a8ba2a17173cd4fa764c0293"
+  },
+  "protocol_fingerprint": "ba003d678ff3afb57f888a2b112e6b6e1a7bed9714e56123f78dd04a1af62a14",
+  "formal_source_fingerprint": "6a69453b4956c5a11bae3054616a27a7bcab90ed7e6ee8f277537934e2765c2b",
+  "attribution_source_fingerprint": "6771a281771348a1e0e82c1f190b1212e8f4f253d63de36e91551de6b47b087b",
+  "archive_sha256": {
+    "formal_RESULTS.zip": "cb79fc841c00d7c2fe31910f3f0034f72abbab6944304196d5b4605928c81478",
+    "attribution_limit_v1_RESULTS.zip": "d2125bdbe38546675e1c784d0474a2bc48be5abde7405567bf7955b266cda8fa",
+    "Sensitivity_CPU_v1_RESULTS.zip": "073d7cbbe00fa12a2e4c8243f32460544fba5f0867dc35acb04a6dc3c99b9bf8",
+    "RESULTS_UPLOAD.zip (Gaussian moments source)": "97cc80a79b3c1be44f42fe6b6a9a3c63f76c45c885c5afd2a27f45c29aba5099"
+  }
+}

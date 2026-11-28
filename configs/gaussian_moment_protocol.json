@@ -1,0 +1,30 @@
+{
+  "fingerprint": "bf11dbca9871ec89a73b15df7b6d233d03296555209be623d8ab79c732ac7da1",
+  "settings": {
+    "suite": "rate_diagnostic",
+    "mode": "main",
+    "gamma": 9.0,
+    "seeds": [
+      91000,
+      91079
+    ],
+    "budgets": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "reference": "known nominal moments",
+    "spectrum": "rank2",
+    "m_fit": 32
+  },
+  "code_sha256": "92954b3535c832c9ec1bec0fe1a16d9a955813474a4a3bd1ba76bf1b9247210e",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.3.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.10.5",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1"
+  }
+}
