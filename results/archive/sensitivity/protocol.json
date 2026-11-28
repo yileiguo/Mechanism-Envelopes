@@ -1,0 +1,61 @@
+{
+  "study": "envelope_sensitivity_cpu_v1",
+  "datasets": [
+    "mpi3d",
+    "smallnorb"
+  ],
+  "fold": 0,
+  "nD": 64,
+  "calibration_budgets": [
+    4,
+    8
+  ],
+  "seeds": [
+    92000,
+    92001,
+    92002,
+    92003,
+    92004,
+    92005,
+    92006,
+    92007,
+    92008,
+    92009
+  ],
+  "configurations": [
+    "gamma9_xi1",
+    "gamma2_xi1",
+    "gamma_adaptive_xi1",
+    "gamma9_xi0p5",
+    "gamma9_xi2"
+  ],
+  "plan_count": 200,
+  "reused_original_heads": 40,
+  "new_heads": 160,
+  "epsilon": 1.0,
+  "adaptive_gamma": "1 + xi / (norm(Bhat,2) + xi)",
+  "xi_multipliers": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "test_selection": false,
+  "validation_selection": false,
+  "encoder_training": false,
+  "protocol_classification": "post-hoc sensitivity analysis of frozen primary conditions",
+  "real_image_xi_confidence_certificate": false,
+  "all_heads_frozen_before_new_test_evaluation": true,
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 337119,
+    "units": [
+      "sampling seed",
+      "held-out object"
+    ],
+    "paired_across_configurations": true
+  },
+  "source_provenance_sha256": "36442aecaed118c3590a436fb68668ef1414896b712ea2637846f4c02a8df93b",
+  "package": "ab43e480b967bb40dfcabd449f702a5d3777bdb5f730e61225db6fc432ec85bd",
+  "independent_gap_tolerance": 1e-06,
+  "stationarity_tolerance": 1e-05
+}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Configuration $(\gamma,\text{radius})$ & MPI3D & SmallNORB\\\midrule
+$9,\xi$ (original) & 0.813802 & 129.969\\
+$2,\xi$ & 0.815296 & 130.596\\
+$\gamma_{\mathrm{ad}},\xi$ & 0.816639 & 130.979\\
+$9,\xi/2$ & 0.805096 & 127.178\\
+$9,2\xi$ & 0.816447 & 131.099\\
+\midrule
+Reference-only limit & 0.817373 & 131.523\\\bottomrule
+\end{tabular}
+\caption{Worst-environment MSE across envelope configurations at split 0 and $n_D=64$, averaged over ten seeds and both calibration budgets. SmallNORB risk is in degree$^2$. Section~\ref{sec:sensitivity} defines $\gamma_{\mathrm{ad}}$, and Appendix~\ref{app:sensitivity-results} gives paired differences.}
+\label{tab:sensitivity-main}
+\end{table}

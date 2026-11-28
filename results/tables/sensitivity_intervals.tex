@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Configuration & Difference from original & Difference from reference-only limit\\
+& Estimate [95\% interval] & Estimate [95\% interval]\\\midrule
+$9,\xi$ (original) & 0 [0, 0] & -0.003571 [-0.009603, -0.000795]\\
+$2,\xi$ & 0.001494 [0.000345, 0.003886] & -0.002077 [-0.005700, -0.000447]\\
+$\gamma_{\mathrm{ad}},\xi$ & 0.002836 [0.000616, 0.007644] & -0.000734 [-0.002004, -0.000160]\\
+$9,\xi/2$ & -0.008706 [-0.022744, -0.001541] & -0.012277 [-0.032295, -0.002482]\\
+$9,2\xi$ & 0.002645 [0.000583, 0.007085] & -0.000926 [-0.002533, -0.000203]\\
+\bottomrule\end{tabular}
+\caption{Worst-environment MSE differences for MPI3D at split 0 and $n_D=64$. A negative difference favors the row configuration. Pointwise intervals pair seeds and held-out objects.}\label{tab:sensitivity-mpi3d}
+\end{table}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Configuration & Difference from original & Difference from reference-only limit\\
+& Estimate [95\% interval] & Estimate [95\% interval]\\\midrule
+$9,\xi$ (original) & 0 [0, 0] & -1.553 [-2.615, -0.565]\\
+$2,\xi$ & 0.627 [0.225, 1.050] & -0.927 [-1.568, -0.335]\\
+$\gamma_{\mathrm{ad}},\xi$ & 1.009 [0.364, 1.688] & -0.544 [-0.924, -0.199]\\
+$9,\xi/2$ & -2.791 [-5.410, -0.470] & -4.345 [-8.045, -1.107]\\
+$9,2\xi$ & 1.130 [0.401, 1.909] & -0.424 [-0.710, -0.161]\\
+\bottomrule\end{tabular}
+\caption{Worst-environment MSE differences for SmallNORB at split 0 and $n_D=64$. A negative difference favors the row configuration. Pointwise intervals pair seeds and held-out objects.}\label{tab:sensitivity-smallnorb}
+\end{table}

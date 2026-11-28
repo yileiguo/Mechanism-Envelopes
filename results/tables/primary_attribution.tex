@@ -1,0 +1,16 @@
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+Dataset & Method & Risk & Difference & Paired interval\\\midrule
+mpi3d & Reference limit & 0.817373 & 0.000000 & [0.000000, 0.000000]\\
+mpi3d & Mechanism envelope & 0.813802 & -0.003571 & [-0.009603, -0.000795]\\
+mpi3d & Isotropic envelope & 0.816080 & -0.001293 & [-0.003298, -0.000317]\\
+mpi3d & Rotated envelopes & 0.813014 & -0.004359 & [-0.010923, -0.001025]\\
+mpi3d & GroupDRO + L2 & 0.878086 & 0.060713 & [-0.010399, 0.128969]\\
+smallnorb & Reference limit & 131.523 & 0.000 & [0.000, 0.000]\\
+smallnorb & Mechanism envelope & 129.969 & -1.553 & [-2.615, -0.565]\\
+smallnorb & Isotropic envelope & 130.408 & -1.115 & [-1.916, -0.369]\\
+smallnorb & Rotated envelopes & 130.031 & -1.492 & [-2.580, -0.486]\\
+smallnorb & GroupDRO + L2 & 145.103 & 13.580 & [2.441, 24.425]\\
+\bottomrule\end{tabular}
+\caption{Worst-environment MSE for the envelope, geometry controls, and reference-only limit at the primary condition. Differences from the reference-only limit have paired pointwise intervals.}\label{tab:primary-attribution}
+\end{table}

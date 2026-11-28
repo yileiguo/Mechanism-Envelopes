@@ -1,0 +1,20 @@
+\begin{table}[t]
+
+
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Method & MPI3D & SmallNORB\\\midrule
+Reference ERM & 4.5328 & 211.46\\
+Task ERM & 1.4546 & 191.78\\
+GroupDRO & 1.6407 & 223.48\\
+GroupDRO + L2 & 0.8781 & 145.10\\
+GroupDRO + L2 (free) & 0.9217 & 148.51\\
+$W_2$-DRO (free) & 0.9300 & 150.40\\
+Anchor regression (free) & 1.6993 & 203.67\\
+Paired augmentation (free) & 0.8897 & 150.88\\
+\midrule
+\textbf{Mechanism envelope} & \textbf{0.8138} & \textbf{129.97}\\
+\bottomrule\end{tabular}
+
+\caption{Worst-environment MSE at split 0 and $n_D=64$, averaged over ten seeds and both calibration budgets. SmallNORB risk is in degree$^2$. Free-intercept variants fit the intercept. Other task predictors use the fixed reference intercept. See Section~\ref{sec:real-calibration} for the primary paired comparisons.}\label{tab:primary}
+\end{table}

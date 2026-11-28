@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lr}
+\toprule
+Method & Worst-environment MSE\\
+\midrule
+GroupDRO & 0.059198\\
+GroupDRO + L2 & 0.058495\\
+Isotropic envelope & 0.058648\\
+Loss-Aware DRO (adapted) & 0.101004\\
+Mechanism envelope & \textbf{0.058475}\\
+\bottomrule
+\end{tabular}
+\caption{Worst-environment MSE in the 40-seed Gaussian regression comparison ($d=12$, $k=4$, $m=32$, $n_D=64$). Bold marks the lowest mean. All methods use the same population environments for evaluation. The Loss-Aware DRO adaptation uses R/D/V and the mechanism envelope uses R/C/D. Appendix~\ref{app:modern} gives the adaptation and fitting details.}
+\label{tab:modern}
+\end{table}

@@ -1,0 +1,24 @@
+{
+  "current": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-105-generic-x86_64-with-glibc2.35",
+    "numpy": "2.3.2",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "matplotlib": "3.10.5"
+  },
+  "original": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.0-105-generic-x86_64-with-glibc2.35",
+    "numpy": "2.3.2",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.3",
+    "clarabel": "0.11.1",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "matplotlib": "3.10.5",
+    "POT": "0.9.7.post1"
+  },
+  "differences": {}
+}

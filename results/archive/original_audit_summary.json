@@ -1,0 +1,147 @@
+{
+  "completed_case_counts": {
+    "gaussian": 640,
+    "modern": 40,
+    "mpi3d": 240,
+    "smallnorb": 240
+  },
+  "files_sha256_verified": 5918,
+  "metric_rows_verified": 8840,
+  "real_stored_loss_to_metric_max_error": 0.0,
+  "independent_population_max_error": 7.105427357601002e-15,
+  "max_numerical_residuals": {
+    "gap_relative": 9.955700772633358e-07,
+    "stationarity": 9.937052657837827e-06,
+    "feasibility": 0.0,
+    "realizer_error": 3.022230944936491e-14
+  },
+  "geometry_summary": {
+    "mpi3d": {
+      "lambda_min_T": {
+        "min": 19.940108042423685,
+        "median": 34.92452802443292,
+        "max": 72.71408097952235
+      },
+      "lambda_max_T": {
+        "min": 3743.8393553917845,
+        "median": 4790.24985601976,
+        "max": 7197.122625172948
+      },
+      "delta_to_large_envelope_limit": {
+        "min": 0.013752494517280894,
+        "median": 0.02874140695426447,
+        "max": 0.05015017962151683
+      },
+      "center_relative_to_limit": {
+        "min": 0.006587246674200945,
+        "median": 0.01352240473180941,
+        "max": 0.0228431196651498
+      },
+      "whitened_radius_relative_to_limit": {
+        "min": 0.9776544506585095,
+        "median": 0.9867207015396138,
+        "max": 0.9935347109121925
+      },
+      "floor_trace_fraction": {
+        "min": 0.17111511629562667,
+        "median": 0.26647630055980837,
+        "max": 0.478989101476153
+      },
+      "rotation_weight_relative_difference_mean": {
+        "min": 0.0012365477942721137,
+        "median": 0.003614377077462123,
+        "max": 0.0071253108246707,
+        "note": "selected n_D64 row per unique calibration envelope; use explicitly named all_240_cases field for full-budget interpretation"
+      },
+      "unique_calibration_envelopes": 60,
+      "normalized_Hausdorff_upper_bound_to_W_infinity": {
+        "min": 0.01356592915100981,
+        "median": 0.02793556019754905,
+        "max": 0.04775524548269028
+      },
+      "rotation_weight_relative_difference_all_240_cases": {
+        "min": 0.0011855879497203296,
+        "median": 0.003755033809259938,
+        "max": 0.009759490049101626
+      }
+    },
+    "smallnorb": {
+      "lambda_min_T": {
+        "min": 10.494110915623324,
+        "median": 16.529246241008224,
+        "max": 35.55772538424207
+      },
+      "lambda_max_T": {
+        "min": 201.32028216048693,
+        "median": 310.9302328122485,
+        "max": 612.981756843919
+      },
+      "delta_to_large_envelope_limit": {
+        "min": 0.028123283736342843,
+        "median": 0.06085864285803523,
+        "max": 0.09529154094523905
+      },
+      "center_relative_to_limit": {
+        "min": 0.013106166972341522,
+        "median": 0.027270109197799684,
+        "max": 0.04147682774467921
+      },
+      "whitened_radius_relative_to_limit": {
+        "min": 0.9588349364641724,
+        "median": 0.9730362180843393,
+        "max": 0.9871609882783513
+      },
+      "floor_trace_fraction": {
+        "min": 0.5907736646369237,
+        "median": 0.6863541126614987,
+        "max": 0.7695839775932721
+      },
+      "rotation_weight_relative_difference_mean": {
+        "min": 0.002673335249897063,
+        "median": 0.006157645360173029,
+        "max": 0.01429685145576324,
+        "note": "selected n_D64 row per unique calibration envelope; use explicitly named all_240_cases field for full-budget interpretation"
+      },
+      "unique_calibration_envelopes": 60,
+      "normalized_Hausdorff_upper_bound_to_W_infinity": {
+        "min": 0.02735399944852812,
+        "median": 0.05734900246938561,
+        "max": 0.08700107449291741
+      },
+      "rotation_weight_relative_difference_all_240_cases": {
+        "min": 0.0024204777887201693,
+        "median": 0.006819700805811025,
+        "max": 0.019569015259925514
+      }
+    }
+  },
+  "geometry_activity": {
+    "mpi3d": {
+      "heads": 240,
+      "positive_multiplier_gt_1e_7": 240,
+      "boundary_relative_eigen_gt_0_99999": 209
+    },
+    "smallnorb": {
+      "heads": 240,
+      "positive_multiplier_gt_1e_7": 240,
+      "boundary_relative_eigen_gt_0_99999": 232
+    },
+    "gaussian": {
+      "heads": 640,
+      "positive_multiplier_gt_1e_7": 474,
+      "boundary_relative_eigen_gt_0_99999": 363
+    },
+    "modern": {
+      "heads": 40,
+      "positive_multiplier_gt_1e_7": 18,
+      "boundary_relative_eigen_gt_0_99999": 16
+    }
+  },
+  "modern_iterations": {
+    "min": 2,
+    "median": 55681.5,
+    "max": 114411,
+    "all_stopped_relative_improvement": true,
+    "last_checkpoint_selected": 11
+  }
+}
