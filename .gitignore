@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.venv/
+generated/
+src/formal/preflight.json
+data/weights/
+data/smallnorb/
+data/mpi3d/mpi3d_real.npz
+data/mpi3d/outputs/mpi3d_features_vit_b16/
+data/mpi3d/outputs/mpi3d_plan/stream_cache/
+src/sensitivity/snapshots/
+src/sensitivity/original_evaluation/
+src/sensitivity/MANIFEST.json
+src/sensitivity/original_versions.json
+src/sensitivity/source_provenance.json
+src/sensitivity/original_paths.json
+*.partial
